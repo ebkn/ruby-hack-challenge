@@ -1,0 +1,39 @@
+## each_hash_array method
+class Array
+  def each_hash_array2(*keys)
+    self.each do |hash|
+      if hash.is_a?(Hash)
+        yield(
+          symbolized_keys = keys.map(&:to_sym)
+          hash.select { |key, value| symbolized_keys.include?(key) }.values
+        )
+      else
+        'receiver is not an array of hash'
+      end
+    end
+  end
+end
+
+ary = [
+  { a: 1, b: 2, c: 3 },
+  { a: 10, b: 20, c: 30 },
+]
+
+# now
+# ary.each do |hash|
+#   puts hash
+# end
+
+# future ver.1
+# ary.each_hash_array do |a, b, c|
+#   puts a
+#   puts b
+#   puts c
+# end
+
+# future ver.2
+ary.each_hash_array2('a', 'b', 'c') do |a, b, c|
+  puts a
+  puts b
+  puts c
+end
